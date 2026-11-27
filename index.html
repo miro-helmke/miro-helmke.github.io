@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miroslaw Helmke · Softwareentwickler</title>
+<meta name="description" content="Softwareentwickler mit Schwerpunkt auf Echtzeitkommunikation, Remote-Access und Desktop-Anwendungen. Rust und TypeScript.">
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --surface: #121418;
+    --border: #23262d;
+    --text: #e8eaed;
+    --muted: #9aa0a8;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59,130,246,.12);
+    --radius: 14px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11,12,14,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 600; letter-spacing: -.01em; }
+  .logo span { color: var(--muted); font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+
+  header { padding: 120px 0 96px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+  header p { margin-top: 24px; max-width: 600px; font-size: 18px; color: var(--muted); }
+  .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 500;
+    border: 1px solid var(--border); transition: border-color .2s, background .2s;
+  }
+  .btn:hover { border-color: #3a3f48; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #2f74e6; }
+  .btn svg { width: 18px; height: 18px; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; letter-spacing: -.02em; margin-bottom: 8px; }
+  .lead { color: var(--muted); margin-bottom: 40px; }
+
+  .projects { display: grid; gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: #353a43; transform: translateY(-2px); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .card h3 { font-size: 20px; letter-spacing: -.01em; }
+  .card .link { font-size: 14px; color: var(--accent); white-space: nowrap; }
+  .card .link:hover { text-decoration: underline; }
+  .card p { margin-top: 10px; color: var(--muted); }
+  .card ul { margin: 16px 0 0 18px; color: var(--muted); font-size: 15px; }
+  .card li { margin-top: 4px; }
+  .tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px;
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--accent-soft); color: #93b8f8;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .focus h3 { font-size: 16px; margin-bottom: 6px; }
+  .focus p { color: var(--muted); font-size: 15px; }
+
+  .stack { display: grid; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .stack-row { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 16px 24px; background: var(--surface); }
+  .stack-row + .stack-row { border-top: 1px solid var(--border); }
+  .stack-row dt { color: var(--muted); font-size: 14px; }
+  .stack-row dd { font-size: 15px; }
+
+  .contact { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    header { padding: 80px 0 64px; }
+    .stack-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Miroslaw Helmke <span>· Softwareentwickler</span></a>
+    <ul>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#schwerpunkte">Schwerpunkte</a></li>
+      <li><a href="#technologien">Technologien</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Rust · TypeScript</div>
+    <h1>Software für Echtzeit&shy;kommunikation und Desktop.</h1>
+    <p>Ich entwickle Anwendungen vom Konzept bis zum Release, mit Schwerpunkt auf verschlüsselter Kommunikation, Remote-Access und lokaler Desktop-Software.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projekte">Projekte ansehen</a>
+      <a class="btn" href="https://github.com/miro-helmke" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="projekte">
+  <div class="wrap">
+    <h2>Projekte</h2>
+    <p class="lead">Eine Auswahl eigener Anwendungen, die im Einsatz sind.</p>
+
+    <div class="projects">
+      <article class="card">
+        <div class="card-head">
+          <h3>Verschlüsselte Voice- &amp; Chat-App</h3>
+          <a class="link" href="https://github.com/miro-helmke/Schisscord-releases" target="_blank" rel="noopener">Releases ansehen →</a>
+        </div>
+        <p>Desktop-Anwendung für Windows mit verschlüsselten Nachrichten, Sprach- und Gruppenanrufen, Bildschirmfreigabe und Dateitransfer. Betrieben über eine eigene Relay-Infrastruktur.</p>
+        <ul>
+          <li>Anrufe über Relays mit adaptivem Jitter-Buffer</li>
+          <li>Bildschirmfreigabe mit anwendungsbezogenem Audio und Echo-Unterdrückung</li>
+          <li>Verschlüsselter Dateitransfer bis 50 MB mit Fortsetzung nach Abbruch</li>
+          <li>Signaling über Nostr-Relays</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Rust</span><span class="tag">Tauri 2</span><span class="tag">React</span><span class="tag">Nostr</span><span class="tag">Linux-Server</span><span class="tag">Caddy</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>RustScreen</h3>
+          <a class="link" href="https://github.com/miro-helmke/rustscreen" target="_blank" rel="noopener">Quellcode ansehen →</a>
+        </div>
+        <p>Selbst gehostete Bildschirmfreigabe und Fernsteuerung im Browser. Der Zugriff erfolgt über Code und PIN, ohne Client-Installation und ohne Portweiterleitung.</p>
+        <ul>
+          <li>Hardware-Encoding (NVENC, QSV, AMF) mit H.264-Stream über WebSocket oder fragmentiertes MP4</li>
+          <li>Wiedergabe im Browser über WebCodecs bzw. Media Source Extensions</li>
+          <li>Sicherheitsmaßnahmen wie PIN, Rate-Limiting, CSRF-Schutz und CSP</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Rust</span><span class="tag">axum</span><span class="tag">tokio</span><span class="tag">ffmpeg</span><span class="tag">WebCodecs</span><span class="tag">Cloudflare Tunnel</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>InfinityNotes</h3>
+          <a class="link" href="https://github.com/miro-helmke/InfinityNotes" target="_blank" rel="noopener">Quellcode ansehen →</a>
+        </div>
+        <p>Lokaler Arbeitsbereich auf einer unendlichen Canvas für Notizen, Aufgaben und Projektplanung, mit optionaler KI-Unterstützung.</p>
+        <ul>
+          <li>Verknüpfbare Blöcke, Sammlungen und mehrere Projekte</li>
+          <li>Lokale Datenhaltung in SQLite, keine Cloud-Abhängigkeit</li>
+          <li>KI-Assistent über einen lokalen Orchestrator, optional zuschaltbar</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Tauri 2</span><span class="tag">Rust</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="schwerpunkte">
+  <div class="wrap">
+    <h2>Schwerpunkte</h2>
+    <p class="lead">Woran ich arbeite und wie.</p>
+    <div class="grid-2 focus">
+      <div class="card">
+        <h3>Echtzeitkommunikation</h3>
+        <p>Sprach- und Videoübertragung, Relays, Signaling und stabile Verbindungen unter schwankenden Netzbedingungen.</p>
+      </div>
+      <div class="card">
+        <h3>Desktop-Anwendungen</h3>
+        <p>Schlanke, native Anwendungen mit Tauri und Rust, inklusive Installer und Release-Prozess.</p>
+      </div>
+      <div class="card">
+        <h3>Self-Hosting und Infrastruktur</h3>
+        <p>Betrieb eigener Dienste auf Linux-Servern, Tunnel-Anbindung und sichere Konfiguration.</p>
+      </div>
+      <div class="card">
+        <h3>KI-gestützte Entwicklung</h3>
+        <p>Claude Code und Cursor als fester Bestandteil des Entwicklungsprozesses, bei voller Verantwortung für Architektur und Code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technologien">
+  <div class="wrap">
+    <h2>Technologien</h2>
+    <p class="lead">Womit ich regelmäßig arbeite.</p>
+    <dl class="stack">
+      <div class="stack-row"><dt>Sprachen</dt><dd>Rust, TypeScript</dd></div>
+      <div class="stack-row"><dt>Backend</dt><dd>axum, tokio, WebSockets</dd></div>
+      <div class="stack-row"><dt>Frontend und Desktop</dt><dd>React, Vite, Tailwind CSS, Tauri 2</dd></div>
+      <div class="stack-row"><dt>Medien</dt><dd>ffmpeg, H.264, WebCodecs</dd></div>
+      <div class="stack-row"><dt>Daten und Infrastruktur</dt><dd>SQLite, Linux-Server, Caddy, Cloudflare Tunnel, GitHub Actions</dd></div>
+      <div class="stack-row"><dt>Werkzeuge</dt><dd>Claude Code, Cursor, Git</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Kontakt</h2>
+      <p class="lead" style="margin-bottom:0">Code, Releases und Dokumentation sind auf GitHub verfügbar.</p>
+    </div>
+    <a class="btn primary" href="https://github.com/miro-helmke" target="_blank" rel="noopener">github.com/miro-helmke</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Miroslaw Helmke</div>
+</footer>
+
+</body>
+</html>
