@@ -105,10 +105,6 @@
   .duo { position: relative; }
   .duo .frame.back { width: 82%; }
   .duo .frame.front { position: absolute; width: 56%; right: 0; bottom: -12%; }
-  .live { position: relative; aspect-ratio: 1100 / 560; overflow: hidden; background: #0b0b0c; }
-  .live iframe { position: absolute; left: 0; top: 0; width: 1100px; height: 1300px; border: 0; transform-origin: 0 0; pointer-events: none; }
-  .live-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.7); }
-  .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #6ee7a8; box-shadow: 0 0 0 4px rgba(110,231,168,.2); }
 
   .more-soon { padding: 100px 0 90px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.7); font-size: 18px; max-width: 52ch; }
   .more-soon strong { color: var(--white); font-weight: 600; }
@@ -198,25 +194,25 @@
     <div class="proof">
       <div>
         <h3>Offen für alles</h3>
-        <p>Audio, Video, Netzwerk, Verschlüsselung, Desktop, KI: Ich suche mir Projekte nach dem Problem aus, nicht nach dem Werkzeug, das ich schon kenne.</p>
-        <div class="eg">Drei Projekte, drei völlig verschiedene Fachgebiete in einem Jahr.</div>
+        <p>Video, Netzwerk, Sicherheit, Desktop, KI: Ich suche mir Projekte nach dem Problem aus, nicht nach dem Werkzeug, das ich schon kenne.</p>
+        <div class="eg">Remote-Desktop-Streaming und ein KI-Arbeitsbereich: zwei Projekte, zwei völlig verschiedene Fachgebiete.</div>
       </div>
       <div>
         <h3>Ausprobieren statt abwarten</h3>
         <p>Ich teste neue Ansätze direkt am echten Problem und wechsle, wenn etwas Besseres auftaucht.</p>
-        <div class="eg">In Schisscord habe ich WebRTC durch einen eigenen verschlüsselten Relay ersetzt, weil Anrufe hinter NAT sonst abbrachen.</div>
+        <div class="eg">InfinityNotes ist von einem Cloud-Backend auf lokale SQLite umgezogen, weil die Daten auf das Gerät der Nutzer gehören.</div>
       </div>
       <div>
         <h3>Sicher meistern</h3>
         <p>Ausprobieren heißt nicht unfertig liefern. Am Ende stehen getestete, dokumentierte Releases.</p>
-        <div class="eg">Über 25 Releases in drei Monaten, RustScreen mit CI, Tests und dokumentiertem Sicherheitsmodell.</div>
+        <div class="eg">RustScreen mit CI, Tests, Release-Builds und einem offen dokumentierten Sicherheitsmodell.</div>
       </div>
     </div>
 
     <div class="fields">
       <h3>Bereiche, in denen ich schon gearbeitet habe</h3>
       <ul>
-        <li>Echtzeit-Audio</li><li>Video-Encoding</li><li>Netzwerk und Relays</li><li>Verschlüsselung</li><li>Desktop-Apps</li><li>Web-Frontends</li><li>Self-Hosting</li><li>KI-Integration</li><li>Lokale Datenbanken</li><li>Release-Automatisierung</li>
+        <li>Video-Encoding</li><li>Netzwerk und Relays</li><li>Web-Sicherheit</li><li>Desktop-Apps</li><li>Web-Frontends</li><li>Self-Hosting</li><li>KI-Integration</li><li>Lokale Datenbanken</li><li>Release-Automatisierung</li>
       </ul>
     </div>
   </div>
@@ -264,27 +260,6 @@
       </div>
     </article>
 
-    <article class="project">
-      <div>
-        <div class="p-meta">Chat und Anrufe, Web und Windows</div>
-        <h3>Schisscord</h3>
-        <p class="desc">Verschlüsselter Chat mit Sprach- und Gruppenanrufen, Bildschirmfreigabe und Dateitransfer, im Browser und als Desktop-App.</p>
-        <div class="challenge">
-          <div><b>Herausforderung</b>Stabile Anrufe auch hinter Routern und Firewalls, bei denen WebRTC scheitert.</div>
-          <div><b>Lösung</b>Eigener Relay mit Opus über WebCodecs, AES-GCM-Verschlüsselung und Jitter-Puffer. Über 25 Releases seit September 2026.</div>
-        </div>
-        <div class="tags"><span>React</span><span>Tauri 2</span><span>Rust</span><span>WebCodecs</span><span>Nostr</span><span>Vercel</span></div>
-        <a class="more" href="https://schisscord.vercel.app/" target="_blank" rel="noopener">Web-Version öffnen</a>
-      </div>
-      <div class="visual">
-        <div class="frame tilt">
-          <div class="frame-bar"><i></i><i></i><i></i><span>schisscord.vercel.app</span></div>
-          <div class="live" id="live"><iframe src="https://schisscord.vercel.app/" title="Schisscord Web-Version, live" loading="lazy" tabindex="-1"></iframe></div>
-        </div>
-        <div class="live-badge"><i></i>Live eingebettet, so wie die Web-Version gerade online ist</div>
-      </div>
-    </article>
-
     <p class="more-soon"><strong>Weitere Projekte sind in Arbeit.</strong> Diese Seite wächst mit jedem neuen Release.</p>
   </div>
 </section>
@@ -311,14 +286,6 @@
           <h3>InfinityNotes</h3>
           <div class="where">Desktop-App mit KI</div>
           <p>Desktop-App mit Tauri, Rust und lokaler KI-Integration. Umzug der Datenhaltung von einem Cloud-Backend auf lokale SQLite.</p>
-        </div>
-      </li>
-      <li class="t-item">
-        <div class="t-when">Sept. bis Nov. 2026</div>
-        <div class="t-body">
-          <h3>Schisscord</h3>
-          <div class="where">Echtzeitkommunikation</div>
-          <p>Verschlüsselte Sprach- und Videoübertragung, eigener Relay-Server, Windows-App und Web-Version. Über 25 Releases in drei Monaten.</p>
         </div>
       </li>
       <li class="t-item">
@@ -419,14 +386,6 @@
     });
   }
 
-  /* Live iframe scaled to its frame, cropped to the app area */
-  const live = document.getElementById('live');
-  const ifr = live.querySelector('iframe');
-  function fitLive() {
-    const s = live.clientWidth / 1100;
-    ifr.style.transform = 'scale(' + s + ') translateY(-610px)';
-  }
-
   /* Timeline */
   const tl = document.getElementById('timeline');
   const tlp = document.getElementById('tl-progress');
@@ -439,9 +398,9 @@
   }
 
   function onScroll() { navState(); statementState(); tiltState(); timelineState(); }
-  fitLive(); onScroll();
+  onScroll();
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { fitLive(); onScroll(); });
+  addEventListener('resize', onScroll);
   requestAnimationFrame(heroFrame);
 })();
 </script>
